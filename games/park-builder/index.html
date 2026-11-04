@@ -111,16 +111,28 @@
   @keyframes rise { from { transform: scale(.2); } to { transform: scale(1); } }
 
   /* 名前づけ */
-  #namer { position: fixed; inset: 0; z-index: 120; background: rgba(60, 90, 40, .55); display: none; flex-direction: column; align-items: center; padding-top: 3vh; gap: 2vh; }
+  #namer { position: fixed; inset: 0; z-index: 120; background: rgba(60, 90, 40, .55); display: none; align-items: center; justify-content: center; gap: 2.5vw; padding: 2vh 2vw; box-sizing: border-box; }
   #namer.show { display: flex; }
-  #namer .sign { width: min(56vw, 75vh); }
+  #namer .side { display: flex; flex-direction: column; align-items: center; gap: 3vh; }
+  #namer .sign { width: min(32vw, 62vh); }
+  /* 50音のもじばん（右から あかさたな…） */
+  #kana { --k: min(4.6vw, 15.5vh); display: flex; flex-direction: row-reverse; gap: calc(var(--k) * .12); background: #fffbe9; border-radius: 22px; padding: calc(var(--k) * .22); box-shadow: 0 6px 0 #d8c9a0; }
+  #kana .col { display: flex; flex-direction: column; gap: calc(var(--k) * .12); }
+  #kana .col.fx { margin-right: calc(var(--k) * .25); }
+  #kana b { width: var(--k); height: var(--k); display: grid; place-items: center; border-radius: 30%; background: #fff; box-shadow: 0 3px 0 #e2d6b4;
+    font-size: calc(var(--k) * .58); font-weight: 900; color: #3d5a2a; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  #kana b:active { transform: translateY(3px); box-shadow: 0 0 0 #e2d6b4; background: #fff2b8; }
+  #kana b.e { visibility: hidden; }
+  #kana b.fx { background: #ffe9c9; color: #b0642a; }
+  #kana b.del { background: #ffd9d2; color: #c0473a; }
+  #kana b.del svg { width: 70%; }
   #namer input { width: 96%; border: 0; border-bottom: 3px dashed #9cc4a5; caret-color: #1f5e2e; background: transparent; text-align: center; color: inherit;
-    font-family: inherit; font-weight: 800; outline: none; padding: 0; user-select: text; -webkit-user-select: text; }
+    font-family: inherit; font-weight: 800; outline: none; padding: 0; pointer-events: none; }
   #namer input::placeholder { color: #a9c9b0; }
   #namer .row { display: flex; gap: 18px; }
-  #namer button { border: 0; border-radius: 32px; height: 64px; padding: 0 28px; font-family: inherit; font-weight: 800; font-size: 24px; cursor: pointer; }
+  #namer button { border: 0; border-radius: 32px; height: min(64px, 15vh); padding: 0 min(28px, 3vw); font-family: inherit; font-weight: 800; font-size: min(24px, 5.5vh); cursor: pointer; white-space: nowrap; }
   #ok { background: #5fbf5a; color: #fff; box-shadow: 0 5px 0 #3f8f3c; display: flex; align-items: center; gap: 6px; }
-  #ok svg { width: 32px; }
+  #ok svg { width: min(32px, 7vh); }
   #cancel { background: #fff; color: #888; box-shadow: 0 5px 0 #ccc; }
 
   /* 遊ぶ子ども：かんせいのときだけ遊具の上に出る。場所は遊具の絵に対する割合（cqw は遊具のはば） */
@@ -190,18 +202,19 @@
 <button class="tool" id="edit"><i><svg viewBox="0 0 40 40"><path d="M8 32l2-8L26 8l6 6-16 16z" fill="#ffd84a" stroke="#c9935a" stroke-width="3" stroke-linejoin="round"/>
   <path d="M8 32l2-8 6 6z" fill="#f8deb2" stroke="#c9935a" stroke-width="3" stroke-linejoin="round"/></svg></i>なおす</button>
 
-<div id="namer">
+<div id="namer"><div class="side">
   <div class="sign park"><svg viewBox="0 0 300 200">
       <path d="M36 200q4-14 9-2q4-12 8 0q5-10 8 2zM230 200q4-14 9-2q4-12 8 0q5-10 8 2z" fill="#6fae4c"/>
       <g fill="#6d7a72" stroke="#4a544e" stroke-width="2"><rect x="46" y="96" width="12" height="104" rx="3"/><rect x="242" y="96" width="12" height="104" rx="3"/></g>
       <path d="M49 100v96M245 100v96" stroke="#9aa69f" stroke-width="2"/>
       <rect x="10" y="10" width="280" height="100" rx="4" fill="#fff" stroke="#b9c0bb" stroke-width="3"/>
       <rect x="18" y="18" width="264" height="84" rx="2" fill="none" stroke="#1f5e2e" stroke-width="2.5"/>
-    </svg><div class="board"><input id="nameInput" maxlength="10" placeholder="なまえ" enterkeyhint="done"><span>こうえん</span></div></div>
+    </svg><div class="board"><input id="nameInput" maxlength="10" placeholder="なまえ" readonly inputmode="none" tabindex="-1"><span>こうえん</span></div></div>
   <div class="row">
     <button id="cancel">やめる</button>
     <button id="ok"><svg viewBox="0 0 40 40"><path d="M8 21l8 8L33 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>できた</button>
-  </div>
+  </div></div>
+  <div id="kana"></div>
 </div>
 
 <div id="title">
@@ -604,19 +617,48 @@ function openNamer() {
   nameInput.value = parkName;
   fitInput();
   namer.classList.add('show');
-  nameInput.focus();
 }
-nameInput.addEventListener('input', fitInput);
-nameInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) finish(); });
+// 50音のもじばん。ローマ字が まだ できない子も ゆびで えらべる
+const KANA = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの', 'はひふへほ', 'まみむめも', 'や ゆ よ', 'らりるれろ', 'わ を ん'];
+const swap = (from, to) => Object.fromEntries([...from].map((c, i) => [c, to[i]]));
+const DAKU = swap('かきくけこさしすせそたちつてとはひふへほがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ',
+                  'がぎぐげござじずぜぞだぢづでどばびぶべぼかきくけこさしすせそたちつてとはひふへほばびぶべぼ');
+const HANDAKU = swap('はひふへほばびぶべぼぱぴぷぺぽ', 'ぱぴぷぺぽぱぴぷぺぽはひふへほ');
+const SMALL = swap('あいうえおやゆよつわぁぃぅぇぉゃゅょっゎ', 'ぁぃぅぇぉゃゅょっゎあいうえおやゆよつわ');
+const kanaBox = document.getElementById('kana');
+function key(label, cls, act) {
+  const b = document.createElement('b');
+  if (cls) b.className = cls;
+  if (label.startsWith('<')) b.innerHTML = label; else b.textContent = label;
+  if (act) b.addEventListener('pointerdown', e => { e.preventDefault(); act(); fitInput(); });
+  return b;
+}
+function typeKana(c) { if ([...nameInput.value].length < 10) { nameInput.value += c; pon(700); } }
+function changeLast(map) {
+  const cs = [...nameInput.value], last = cs.at(-1);
+  if (last && map[last]) { cs[cs.length - 1] = map[last]; nameInput.value = cs.join(''); pon(800); }
+}
+for (const col of KANA) {
+  const d = document.createElement('div');
+  d.className = 'col';
+  for (const c of col) d.append(c === ' ' ? key('', 'e') : key(c, '', () => typeKana(c)));
+  kanaBox.append(d);
+}
+const fx = document.createElement('div');
+fx.className = 'col fx';
+fx.append(key('゛', 'fx', () => changeLast(DAKU)), key('゜', 'fx', () => changeLast(HANDAKU)), key('小', 'fx', () => changeLast(SMALL)),
+  key('ー', 'fx', () => typeKana('ー')),
+  key('<svg viewBox="0 0 40 40"><path d="M14 9h20v22H14L4 20z" fill="#fff" stroke="#c0473a" stroke-width="3.5" stroke-linejoin="round"/><path d="M19 15l9 10M28 15l-9 10" stroke="#c0473a" stroke-width="3.5" stroke-linecap="round"/></svg>', 'del',
+    () => { if (nameInput.value) { nameInput.value = [...nameInput.value].slice(0, -1).join(''); pon(400); } }));
+kanaBox.append(fx);
 document.getElementById('done').addEventListener('click', openNamer);
-document.getElementById('cancel').addEventListener('click', () => { nameInput.blur(); namer.classList.remove('show'); });
+document.getElementById('cancel').addEventListener('click', () => namer.classList.remove('show'));
 document.getElementById('ok').addEventListener('click', finish);
 parkSign.addEventListener('click', openNamer);
 document.getElementById('edit').addEventListener('click', () => { document.body.classList.remove('done'); pon(600); });
 
 function finish() {
   parkName = nameInput.value.trim();
-  nameInput.blur();
   namer.classList.remove('show');
   const lines = signLines();
   parkSign.querySelector('.board').replaceChildren(...lines.map((t, i) => {

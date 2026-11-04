@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>はやさくらべ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#bfe3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="はやさくらべ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #e9f6ff; color: #23405e; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 800;
+    user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+  .hidden { display: none !important; }
+  @media (max-height: 500px) { #pMemo { display: none; } #pName { font-size: 24px; } #pVal { font-size: 32px; } }
+
+  /* はじめの画面 */
+  #start { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh;
+    background: linear-gradient(#9fd6ff, #e9f6ff 70%); text-align: center; padding: 20px; }
+  #start h1 { font-size: min(15vw, 12vh); letter-spacing: .08em; color: #fff; text-shadow: 0 4px 0 #3d8fd6, 0 8px 18px rgba(30, 90, 160, .3); }
+  #start p { font-size: min(4.6vw, 3.6vh); color: #3d6a92; line-height: 1.7; }
+  #start .pics { display: flex; align-items: flex-end; gap: 3vw; height: min(22vw, 18vh); }
+  #start .pics img { height: 100%; object-fit: contain; }
+  #start .pics img.s { height: 70%; }
+  #goBtn { width: min(26vw, 20vh); height: min(26vw, 20vh); border-radius: 50%; background: #ff9a3c; box-shadow: 0 8px 0 #d9762a; display: grid; place-items: center; }
+  #goBtn:active { transform: translateY(6px); box-shadow: 0 2px 0 #d9762a; }
+  #goBtn svg { width: 45%; margin-left: 8%; }
+  .back { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 16px; color: #3d6a92; font-size: 15px; text-decoration: none; }
+
+  /* くらべる画面 */
+  #panel { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 16px; right: 16px; z-index: 5; pointer-events: none;
+    display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
+  #pName { font-size: 30px; color: #23405e; }
+  #pSpeed { display: flex; align-items: baseline; gap: 6px; color: #e46b16; }
+  #pSpeed small { font-size: 16px; }
+  #pVal { font-size: 40px; line-height: 1; }
+  #pRatio { flex-basis: 100%; font-size: 17px; color: #3d6a92; }
+  #pRatio b { color: #e46b16; font-size: 22px; }
+  #pMemo { flex-basis: 100%; font-size: 14px; color: #5a7c9a; font-weight: 500; }
+
+  #controls { position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
+    display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .arrow { width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 5px 0 #b9d4ea; display: grid; place-items: center; }
+  .arrow:active, #homeBtn:active { transform: translateY(4px); box-shadow: 0 1px 0 #b9d4ea; }
+  .arrow svg { width: 30px; }
+  #rightBtn { background: #ff9a3c; box-shadow: 0 5px 0 #d9762a; width: 76px; height: 76px; }
+  #rightBtn:active { box-shadow: 0 1px 0 #d9762a; }
+  #homeBtn { height: 52px; padding: 0 20px; border-radius: 26px; background: #fff; color: #3d6a92; font-size: 17px; box-shadow: 0 5px 0 #b9d4ea; }
+  #topBtn { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 6; height: 40px; padding: 0 14px; border-radius: 20px;
+    background: rgba(255, 255, 255, .8); color: #5a7c9a; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<div id="panel" class="hidden">
+  <div id="pName"></div>
+  <div id="pSpeed"><small>じそく</small><span id="pVal"></span><small>キロ</small></div>
+  <div id="pRatio"></div>
+  <div id="pMemo"></div>
+</div>
+<button id="topBtn" class="hidden">おわる</button>
+
+<div id="controls" class="hidden">
+  <button class="arrow" id="leftBtn" aria-label="もどる"><svg viewBox="0 0 30 30"><path d="M19 5L9 15l10 10" fill="none" stroke="#3d6a92" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="homeBtn">さいしょ</button>
+  <button class="arrow" id="rightBtn" aria-label="つぎ"><svg viewBox="0 0 30 30"><path d="M11 5l10 10-10 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div id="start">
+  <a class="back" href="../index.html">← もどる</a>
+  <h1>はやさくらべ</h1>
+  <div class="pics"><img class="s" src="images/walk.webp" alt=""><img src="images/cheetah.webp" alt=""><img src="images/shinkansen.webp" alt="" style="height:45%"></div>
+  <p>ぼくが あるく はやさと くらべてみよう！<br>みぎの ボタンで どんどん はやく なるよ。</p>
+  <button id="goBtn" aria-label="はじめる"><svg viewBox="0 0 40 40"><path d="M8 4l28 16L8 36z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+// はやさは じそく（1じかんに すすむ キロ）。おそい じゅんに ならべる
+const WALK = 4;
+const ITEMS = [
+  { img: 'walk', name: 'ぼく（あるく）', v: 4, color: '#ff9a3c', memo: 'ぼくが あるく はやさ。これを ものさしに して くらべるよ。' },
+  { img: 'tricycle', name: 'さんりんしゃ', v: 6, color: '#e8574c', memo: 'ちいさい こが こぐ さんりんしゃ。あるくより すこし はやい。' },
+  { img: 'run', name: 'ぼく（はしる）', v: 12, color: '#ffb547', memo: 'ぼくが いっしょうけんめい はしる はやさ。' },
+  { img: 'bicycle', name: 'じてんしゃ', v: 15, color: '#3d8fd6', memo: 'こどもの じてんしゃで すいすい すすむ はやさ。' },
+  { img: 'shiba', name: 'いぬ', v: 40, color: '#d9893c', memo: 'いぬは はしるのが とくい。ぼくより ずっと はやいよ。' },
+  { img: 'ferry', name: 'ふね（フェリー）', v: 45, color: '#4aa3c8', memo: 'くるまも のせて うみを わたる おおきな ふね。' },
+  { img: 'bear_run', name: 'クマ', v: 50, color: '#8a5a36', memo: 'クマは おもそうだけど とても はやい。にげても おいつかれちゃう。' },
+  { img: 'horse', name: 'うま（けいば）', v: 70, color: '#a0603a', memo: 'けいばの うま。ひとを のせて ぜんそくりょくで はしる。' },
+  { img: 'freed', name: 'くるま', v: 100, color: '#7c8a99', memo: 'こうそくどうろを はしる くるまの はやさ。' },
+  { img: 'cheetah', name: 'チーター', v: 110, color: '#e0a83a', memo: 'いちばん はやく はしる どうぶつ。でも ながくは はしれないよ。' },
+  { img: 'train', name: 'でんしゃ', v: 120, color: '#2fa35a', memo: 'まちを はしる でんしゃの いちばん はやい ときの はやさ。' },
+  { img: 'shinkansen', name: 'しんかんせん', v: 285, color: '#2c5fb8', memo: 'とうきょうから おおさかまで 2じかん すこしで いけるよ。' },
+  { img: 'f1', name: 'F1（エフワン）', v: 350, color: '#d8322c', memo: 'レースを する くるま。ふつうの くるまの 3ばい いじょう。' },
+  { img: 'falcon', name: 'ハヤブサ', v: 390, color: '#5d6b7a', memo: 'そらから まっさかさまに おりる ときの はやさ。いきもので いちばん はやい！' },
+  { img: 'maglev', name: 'リニア', v: 500, color: '#3a7bd5', memo: 'じしゃくの ちからで ういて はしる、あたらしい しんかんせん。' },
+  { img: 'jumbo', name: 'ひこうき', v: 900, color: '#8fb3d9', memo: 'そらの たかい ところを とぶ ひこうき。うみの むこうの くにへも いける。' },
+  { img: 'fighter', name: 'せんとうき', v: 2600, color: '#6b7684', memo: 'おとが すすむ はやさの 2ばい いじょうで とぶ ひこうき。' },
+  { img: 'h3', name: 'ロケット', v: 28000, color: '#e07a2e', memo: 'うちゅうへ いく はやさ。1びょうで 8キロも すすむよ！' },
+];
+
+// ===== 絵 =====
+// ロケットは 右に とんでいくように よこむきにして、うしろに ほのおを つける
+function rocketImage(im) {
+  const w = im.naturalHeight, h = im.naturalWidth, fl = Math.round(w * 0.35);
+  const c = document.createElement('canvas');
+  c.width = w + fl; c.height = h;
+  const g = c.getContext('2d');
+  const fire = g.createLinearGradient(0, 0, fl + 20, 0);
+  fire.addColorStop(0, 'rgba(255,120,30,0)'); fire.addColorStop(0.5, 'rgba(255,150,40,.9)'); fire.addColorStop(1, '#fff6c8');
+  g.fillStyle = fire;
+  g.beginPath(); g.moveTo(fl + 20, h * 0.18); g.quadraticCurveTo(fl * 0.4, h * 0.3, 0, h * 0.5); g.quadraticCurveTo(fl * 0.4, h * 0.7, fl + 20, h * 0.82); g.fill();
+  g.translate(fl + w, 0); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0);
+  return c;
+}
+const imagesReady = Promise.all(ITEMS.map(it => new Promise(done => {
+  const im = new Image();
+  im.onload = () => { it.image = it.img === 'h3' ? rocketImage(im) : im; done(); };
+  im.onerror = () => done();
+  im.src = `images/${it.img}.webp`;
+})));
+
+// ===== 状態 =====
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0;
+let t = 0, target = 0;     // いま見ている ばんごう（小数あり）
+let running = false;
+const last = ITEMS.length - 1;
+
+function layout() {
+  const panel = document.getElementById('panel').getBoundingClientRect();
+  const top = Math.max(panel.bottom + 14, H * 0.2);
+  const bottom = H - 100;
+  const rh = Math.max(40, Math.min(92, (bottom - top) / 5.2));
+  const imgW = Math.min(rh * 1.8, W * 0.26);
+  const x0 = 14 + imgW + 12;
+  return { top, bottom, rh, imgW, x0, barMax: W - x0 - 24 };
+}
+
+// いちばん うえの ものが 横はばの 7わりに なる ものさし（あいだは なめらかに）
+function scaleAt(tt, L) {
+  const i = Math.max(0, Math.min(last - 1, Math.floor(tt)));
+  let f = Math.max(0, Math.min(1, tt - i));
+  if (tt >= last) f = 1;
+  const sf = f * f * (3 - 2 * f);
+  const room = L.barMax * 0.7;
+  return Math.exp(Math.log(room / ITEMS[i].v) * (1 - sf) + Math.log(room / ITEMS[i + 1].v) * sf);
+}
+
+const fmt = v => v.toLocaleString();
+function roundRect(x, y, w, h, r) {
+  r = Math.min(r, h / 2, w / 2);
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);
+}
+
+function draw(now) {
+  const L = layout();
+  const s = scaleAt(t, L);
+
+  // 空
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#bfe3ff'); sky.addColorStop(1, '#f4fbff');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+  // しま 1こ = ぼくが あるく はやさ の なんこぶんか（こまかすぎたら 10こ、100こ…ずつ）
+  let unit = 1;
+  while (WALK * unit * s < 7) unit *= 10;
+  const seg = WALK * unit * s;
+
+  // スタートの せん
+  ctx.fillStyle = 'rgba(35,64,94,.25)';
+  ctx.fillRect(L.x0 - 2, L.top - 6, 2, L.bottom - L.top + 4);
+
+  const focus = Math.round(t);
+  for (let i = Math.min(last, Math.ceil(t)); i >= 0; i--) {
+    const it = ITEMS[i];
+    let y = L.top + (t - i) * L.rh;
+    if (i === 0) y = Math.min(y, L.bottom - L.rh);           // ぼくは いつも いちばん した
+    else if (y > L.bottom - L.rh * 1.9) continue;               // ぼくの うえまで
+    const appear = Math.max(0, Math.min(1, t - i + 1));         // うえから すっと でてくる
+    if (appear <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, appear * 1.6);
+    const cy = y + L.rh / 2;
+
+    // え（すこし ぴょこぴょこ）
+    if (it.image) {
+      const iw = it.image.width || it.image.naturalWidth, ih = it.image.height || it.image.naturalHeight;
+      const k = Math.min(L.imgW / iw, (L.rh * 0.92) / ih);
+      const bob = Math.sin(now / 1000 * (4 + Math.log(it.v) * 1.2) + i) * L.rh * 0.03;
+      ctx.drawImage(it.image, 14 + (L.imgW - iw * k) / 2, cy - ih * k / 2 + bob, iw * k, ih * k);
+    }
+
+    // ぼう
+    const grow = 1 - Math.pow(1 - appear, 3);
+    const len = Math.max(3, it.v * s * grow);
+    const bh = L.rh * 0.4, by = y + L.rh * 0.42;
+    ctx.save();
+    roundRect(L.x0, by, len, bh, bh * 0.3);
+    ctx.fillStyle = it.color; ctx.fill(); ctx.clip();
+    if (seg >= 7) {               // しまもよう
+      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      for (let x = L.x0 + seg; x < L.x0 + len; x += seg * 2) ctx.fillRect(x, by, Math.min(seg, L.x0 + len - x), bh);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(L.x0, by, len, bh * 0.25);
+    ctx.restore();
+    if (i === focus) { ctx.lineWidth = 3; ctx.strokeStyle = '#23405e'; roundRect(L.x0, by, len, bh, bh * 0.3); ctx.stroke(); }
+
+    // なまえは ぼうの うえ、はやさは ぼうの さき
+    const fs = Math.max(13, Math.min(20, L.rh * 0.24));
+    ctx.font = `800 ${fs}px "M PLUS Rounded 1c", sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = i === 0 ? '#e46b16' : '#23405e';
+    ctx.fillText(it.name, L.x0 + 2, y + L.rh * 0.22);
+    const sp = `${fmt(it.v)}キロ`, tw = ctx.measureText(sp).width;
+    if (L.x0 + len + 8 + tw < W - 6) ctx.fillText(sp, L.x0 + len + 8, by + bh / 2);
+    else { ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.fillText(sp, L.x0 + len - 10, by + bh / 2); }
+    ctx.restore();
+  }
+
+  // しまの せつめい
+  ctx.font = `800 13px "M PLUS Rounded 1c", sans-serif`;
+  ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ctx.fillStyle = '#5a7c9a';
+  const note = unit === 1 ? 'しま 1こ ＝ ぼくが あるく はやさ' : `しま 1こ ＝ ぼくが あるく はやさ ${fmt(unit)}こぶん`;
+  if (seg >= 7) ctx.fillText(note, W - 14, L.bottom + 4);
+}
+
+// ===== うえの ひょうじ =====
+let shownIdx = -1;
+function updatePanel() {
+  const i = Math.round(t);
+  if (i === shownIdx) return;
+  shownIdx = i;
+  const it = ITEMS[i];
+  document.getElementById('pName').textContent = it.name;
+  document.getElementById('pVal').textContent = fmt(it.v);
+  const r = it.v / WALK;
+  document.getElementById('pRatio').innerHTML = i === 0 ? '1じかんに 4キロ すすむよ' :
+    `ぼくが あるく はやさの <b>${r < 10 ? +r.toFixed(1) : fmt(Math.round(r))}</b> ばい`;
+  document.getElementById('pMemo').textContent = it.memo;
+}
+
+// ===== うごき =====
+const clampT = v => Math.max(0, Math.min(last, v));
+function loop(now) {
+  if (!running) return;
+  t += (target - t) * 0.08;
+  if (Math.abs(target - t) < 0.001) t = target;
+  draw(now);
+  updatePanel();
+  requestAnimationFrame(loop);
+}
+const go = d => { target = clampT(Math.round(target) + d); };
+document.getElementById('leftBtn').onclick = () => go(-1);
+document.getElementById('rightBtn').onclick = () => go(1);
+document.getElementById('homeBtn').onclick = () => { target = 0; };
+addEventListener('keydown', e => {
+  if (!running) return;
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+});
+// よこに なでても すすむ
+let sx = null;
+cv.addEventListener('pointerdown', e => { sx = e.clientX; });
+cv.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+});
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize);
+resize();
+
+// ===== はじめの画面 =====
+const GAME_IDS = ['panel', 'controls', 'topBtn'];
+document.getElementById('goBtn').onclick = async () => {
+  await imagesReady;
+  if (document.fonts) await document.fonts.ready;
+  t = target = 0; shownIdx = -1;
+  document.getElementById('start').classList.add('hidden');
+  GAME_IDS.forEach(id => document.getElementById(id).classList.remove('hidden'));
+  running = true;
+  requestAnimationFrame(loop);
+};
+document.getElementById('topBtn').onclick = () => {
+  running = false;
+  document.getElementById('start').classList.remove('hidden');
+  GAME_IDS.forEach(id => document.getElementById(id).classList.add('hidden'));
+};
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

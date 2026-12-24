@@ -242,14 +242,15 @@
   "kname": "ふりーど",
   "en": "FREED",
   "type": "minivan",
-  "grade": "e:HEV AIR (FF)",
-  "L": 4310,
+  "grade": "HYBRID G (FF)・2代目 2022年モデル",
+  "L": 4265,
   "W": 1695,
-  "H": 1755,
+  "H": 1710,
   "WB": 2740,
   "turn": 5.2,
-  "source": "https://www.honda.co.jp/FREED/common/pdf/freed_spec_list.pdf",
-  "look": "Honda Freed AIR, 3rd generation released June 2024 (model GT), NOT the older 2016 model. Compact 3-row minivan with rear sliding doors, simple clean boxy body with a flat vertical face, very thin horizontal LED headlights joined by a slim horizontal bar, small grille, straight horizontal beltline, upright tailgate, short hood"
+  "source": "https://www.honda.co.jp/auto-archive/freed/2024/common/pdf/freed_spec_list.pdf",
+  "look": "Honda Freed HYBRID G, 2nd generation facelift (2019-2024 model, GB7), NOT the 3rd generation 2024 model. Compact 3-row minivan with rear sliding doors, rounded wedge-shaped body, swept-back headlights, black mesh grille with a slim chrome bar, curved character lines on the sides, red triangular taillights",
+  "color": "Fjord Mist Pearl (a pale, soft grayish blue-green pearl)"
  },
  {
   "id": "honda_vezel",

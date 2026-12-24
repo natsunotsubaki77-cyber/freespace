@@ -230,13 +230,13 @@ const CARS = [
 "kname": "ふりーど",
 "en": "FREED",
 "type": "minivan",
-"grade": "e:HEV AIR (FF)",
-"L": 4310,
+"grade": "HYBRID G (FF)・2代目 2022年モデル",
+"L": 4265,
 "W": 1695,
-"H": 1755,
+"H": 1710,
 "WB": 2740,
 "turn": 5.2,
-"source": "https://www.honda.co.jp/FREED/common/pdf/freed_spec_list.pdf"
+"source": "https://www.honda.co.jp/auto-archive/freed/2024/common/pdf/freed_spec_list.pdf"
 },
 {
 "id": "honda_vezel",

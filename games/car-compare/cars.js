@@ -100,7 +100,7 @@ const CARS = [
 "H": 1680,
 "WB": 2690,
 "turn": 5.7,
-"source": "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202609.pdf"
+"source": "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202611.pdf"
 },
 {
 "id": "toyota_noah",
@@ -118,6 +118,23 @@ const CARS = [
 "WB": 2850,
 "turn": 5.5,
 "source": "https://toyota.jp/pages/contents/noah/004_p_001/pdf/noah_spec_202609.pdf"
+},
+{
+"id": "toyota_voxy",
+"kmaker": "とよた",
+"maker": "トヨタ",
+"makerEn": "TOYOTA",
+"name": "ヴォクシー",
+"kname": "ゔぉくしー",
+"en": "VOXY",
+"type": "minivan",
+"grade": "HYBRID S-Z (2WD)",
+"L": 4695,
+"W": 1730,
+"H": 1895,
+"WB": 2850,
+"turn": 5.5,
+"source": "https://toyota.jp/pages/contents/voxy/004_p_001/pdf/voxy_spec_202609.pdf"
 },
 {
 "id": "toyota_harrier",
@@ -151,7 +168,7 @@ const CARS = [
 "H": 1925,
 "WB": 2850,
 "turn": 6.0,
-"source": "https://toyota.jp/pages/contents/landcruiser250/001_p_001/pdf/landcruiser250_spec_202604.pdf"
+"source": "https://toyota.jp/pages/contents/landcruiser250/001_p_001/pdf/landcruiser250_spec_202612.pdf"
 },
 {
 "id": "toyota_alphard",
@@ -169,6 +186,23 @@ const CARS = [
 "WB": 3000,
 "turn": 5.9,
 "source": "https://toyota.jp/pages/contents/alphard/004_p_001/pdf/alphard_spec_202606.pdf"
+},
+{
+"id": "toyota_vellfire",
+"kmaker": "とよた",
+"maker": "トヨタ",
+"makerEn": "TOYOTA",
+"name": "ヴェルファイア",
+"kname": "ゔぇるふぁいあ",
+"en": "VELLFIRE",
+"type": "minivan",
+"grade": "HYBRID Z Premier (2WD)",
+"L": 4995,
+"W": 1850,
+"H": 1945,
+"WB": 3000,
+"turn": 5.9,
+"source": "https://toyota.jp/pages/contents/vellfire/003_p_001/pdf/vellfire_spec_202611.pdf"
 },
 {
 "id": "honda_nbox",
@@ -203,6 +237,23 @@ const CARS = [
 "WB": 2520,
 "turn": 4.5,
 "source": "https://www.honda.co.jp/N-WGN/common/pdf/nwgn_spec_list.pdf"
+},
+{
+"id": "honda_none_e",
+"kmaker": "ほんだ",
+"maker": "ホンダ",
+"makerEn": "HONDA",
+"name": "N-ONE e:（EV）",
+"kname": "えぬわん でんき",
+"en": "N-ONE e:",
+"type": "kei",
+"grade": "e: L",
+"L": 3395,
+"W": 1475,
+"H": 1545,
+"WB": 2520,
+"turn": 4.5,
+"source": "https://www.honda.co.jp/N-ONE-e/common/pdf/none-e_spec_list.pdf"
 },
 {
 "id": "honda_fit",

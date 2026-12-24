@@ -18,6 +18,7 @@ EDGE = 3
 
 def process(name):
     rgb = np.asarray(Image.open(os.path.join(RAW, name + ".png")).convert("RGB")).astype(np.float32)
+    rgb = clear_shadow(rgb, 0.72 if name.endswith("_side") else 0.86)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     m = np.minimum(r, b) - g
     edge_px = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
@@ -55,6 +56,23 @@ def process(name):
         im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
     im.save(os.path.join(OUT, name + ".webp"), "WEBP", quality=80, method=6)
     return im.size
+
+
+def clear_shadow(rgb, start):
+    """地面のかげ（暗いマゼンタ）を 背景色にもどす。のこすと cut_shadow が タイヤの下まで切ってしまう。
+    車の高さの start より下で、背景とつながっているところだけ。"""
+    bgc = np.median(np.concatenate([rgb[0], rgb[:, 0], rgb[:, -1]]), axis=0)
+    m = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    shadow = (m / np.maximum(rgb.max(axis=2), 1) > 0.3) & (m > 6)
+    flat = np.linalg.norm(rgb - bgc, axis=2) < 50
+    rows = np.where((~flat & ~shadow).mean(axis=1) > 0.02)[0]
+    if len(rows) == 0:
+        return rgb
+    shadow[:int(rows[0] + (rows[-1] - rows[0]) * start)] = False
+    lab, _ = ndimage.label(shadow | flat)
+    out = rgb.copy()
+    out[shadow & (lab == lab[0, 0])] = bgc
+    return out
 
 
 def cut_shadow(im):

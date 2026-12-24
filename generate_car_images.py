@@ -3,6 +3,7 @@
 Gemini 画像生成 API を使用。背景はマゼンタ単色で作り、process_car_images.py で透過する。
 使い方: python -u generate_car_images.py [id ...]   （id を省くと全車。できている絵はとばす）
 """
+import glob
 import json
 import os
 import sys
@@ -10,6 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
 from google import genai
+from PIL import Image
 
 load_dotenv()
 API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -45,9 +47,14 @@ def generate(car, view, color):
         return
     prompt = (f"Body color: {color}. A {color} {car['makerEn']} {car['en']} ({car['look']}), Japanese-market model. "
               f"{VIEWS[view]} {STYLE}")
+    # raw/ref/<id>_1.jpg … に公式写真があれば お手本に見せる（言葉だけだと 古い型の絵になりやすい）
+    refs = [Image.open(p).convert("RGB") for p in sorted(glob.glob(os.path.join(OUTPUT_DIR, "ref", car["id"] + "_[0-9].jpg")))]
+    if refs:
+        prompt = ("The reference photos show the exact car model to draw. Copy its body shape, window outline, lights, grille, "
+                  "door lines and wheels faithfully. Ignore the scenery, people and other objects. No antenna, lights off. " + prompt)
     for attempt in range(2):
         try:
-            res = client.models.generate_content(model=MODEL, contents=prompt)
+            res = client.models.generate_content(model=MODEL, contents=refs + [prompt])
             for part in res.candidates[0].content.parts:
                 if part.inline_data:
                     with open(path, "wb") as f:

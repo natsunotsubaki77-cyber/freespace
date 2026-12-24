@@ -51,7 +51,8 @@
   "WB": 2750,
   "turn": 5.0,
   "source": "https://toyota.jp/pages/contents/sienta/003_p_001/pdf/sienta_spec_202608.pdf",
-  "look": "compact boxy 3-row minivan with rear sliding doors, 3rd generation (2022-), rounded friendly 'square-circle' design, round-cornered lamps, black bumper corner pieces"
+  "look": "compact boxy 3-row minivan with rear sliding doors, 3rd generation (2022-), rounded friendly 'square-circle' design, round-cornered lamps, black bumper corner pieces",
+  "color": "light beige"
  },
  {
   "id": "toyota_corolla",
@@ -104,8 +105,9 @@
   "H": 1680,
   "WB": 2690,
   "turn": 5.7,
-  "source": "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202609.pdf",
-  "look": "mid-size SUV, 6th generation (2025-), chunky squared body, 'hammerhead' C-shaped headlights, body-colored grille, flat roof, squared wheel arches"
+  "source": "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202611.pdf",
+  "look": "mid-size SUV, 6th generation (2025-), chunky squared body, 'hammerhead' C-shaped headlights, body-colored grille, flat roof, squared wheel arches",
+  "color": "bronze gray metallic"
  },
  {
   "id": "toyota_noah",
@@ -124,6 +126,25 @@
   "turn": 5.5,
   "source": "https://toyota.jp/pages/contents/noah/004_p_001/pdf/noah_spec_202609.pdf",
   "look": "tall box-shaped mid-size minivan with rear sliding doors, 4th generation (2022-), aero body kit, big horizontal chrome-bar grille, upright front"
+ },
+ {
+  "id": "toyota_voxy",
+  "kmaker": "とよた",
+  "maker": "トヨタ",
+  "makerEn": "TOYOTA",
+  "name": "ヴォクシー",
+  "kname": "ゔぉくしー",
+  "en": "VOXY",
+  "type": "minivan",
+  "grade": "HYBRID S-Z (2WD)",
+  "L": 4695,
+  "W": 1730,
+  "H": 1895,
+  "WB": 2850,
+  "turn": 5.5,
+  "source": "https://toyota.jp/pages/contents/voxy/004_p_001/pdf/voxy_spec_202609.pdf",
+  "look": "4th generation (2022-, 2026 update) mid-size minivan with rear sliding doors, thin upper daytime lights with separate headlights below, huge dark horizontal-bar grille",
+  "color": "dark gray metallic"
  },
  {
   "id": "toyota_harrier",
@@ -158,8 +179,9 @@
   "H": 1925,
   "WB": 2850,
   "turn": 6.0,
-  "source": "https://toyota.jp/pages/contents/landcruiser250/001_p_001/pdf/landcruiser250_spec_202604.pdf",
-  "look": "large boxy off-road SUV (2024-), upright flat body, retro rectangular headlights, horizontal TOYOTA grille, tall square shape"
+  "source": "https://toyota.jp/pages/contents/landcruiser250/001_p_001/pdf/landcruiser250_spec_202612.pdf",
+  "look": "large boxy off-road SUV (2024-), upright flat body, retro rectangular headlights, horizontal TOYOTA grille, tall square shape",
+  "color": "sand beige with a light gray roof"
  },
  {
   "id": "toyota_alphard",
@@ -178,6 +200,25 @@
   "turn": 5.9,
   "source": "https://toyota.jp/pages/contents/alphard/004_p_001/pdf/alphard_spec_202606.pdf",
   "look": "large luxury box-shaped minivan with sliding doors, 4th generation (2023-), massive chrome mesh grille, thin headlights, chrome side character line, very tall"
+ },
+ {
+  "id": "toyota_vellfire",
+  "kmaker": "とよた",
+  "maker": "トヨタ",
+  "makerEn": "TOYOTA",
+  "name": "ヴェルファイア",
+  "kname": "ゔぇるふぁいあ",
+  "en": "VELLFIRE",
+  "type": "minivan",
+  "grade": "HYBRID Z Premier (2WD)",
+  "L": 4995,
+  "W": 1850,
+  "H": 1945,
+  "WB": 3000,
+  "turn": 5.9,
+  "source": "https://toyota.jp/pages/contents/vellfire/003_p_001/pdf/vellfire_spec_202611.pdf",
+  "look": "3rd generation (2023-) large luxury minivan with rear sliding doors, big dark horizontal-bar grille, wavy side body line",
+  "color": "pearl white"
  },
  {
   "id": "honda_nbox",
@@ -214,6 +255,25 @@
   "turn": 4.5,
   "source": "https://www.honda.co.jp/N-WGN/common/pdf/nwgn_spec_list.pdf",
   "look": "tall kei hatchback with hinged rear doors, 2nd generation (2019-), simple clean box shape, round headlights, plain body-colored face"
+ },
+ {
+  "id": "honda_none_e",
+  "kmaker": "ほんだ",
+  "maker": "ホンダ",
+  "makerEn": "HONDA",
+  "name": "N-ONE e:（EV）",
+  "kname": "えぬわん でんき",
+  "en": "N-ONE e:",
+  "type": "kei",
+  "grade": "e: L",
+  "L": 3395,
+  "W": 1475,
+  "H": 1545,
+  "WB": 2520,
+  "turn": 4.5,
+  "source": "https://www.honda.co.jp/N-ONE-e/common/pdf/none-e_spec_list.pdf",
+  "look": "2025- battery electric kei car, small upright retro 5-door hatchback, round headlights in a closed black front panel",
+  "color": "bright turquoise blue"
  },
  {
   "id": "honda_fit",
@@ -322,7 +382,8 @@
   "WB": 2890,
   "turn": null,
   "source": "https://www.honda.co.jp/STEPWGN/common/pdf/stepwgn_spec_list.pdf",
-  "look": "tall box-shaped mid-size minivan with rear sliding doors, 6th generation (2022-), clean flat sides, horizontal straight-line headlights, simple upright front"
+  "look": "tall box-shaped mid-size minivan with rear sliding doors, 6th generation (2022-), clean flat sides, horizontal straight-line headlights, simple upright front",
+  "color": "very pale blue"
  },
  {
   "id": "honda_odyssey",

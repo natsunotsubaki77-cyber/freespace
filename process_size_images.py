@@ -16,7 +16,7 @@ EDGE = 3  # 境目からこのpx以内は 背景色の混ざりを取りのぞ�
 CROP_BOTTOM = {"h3": 0.135}  # 発射台など、大きさに入れない下の部分（割合）
 KEEP_INSIDE = {"roomy"}  # 窓の中は穴をあけず、外とつながる背景だけ消す
 FLIP = {"roomy"}  # 左むきに できた絵は 右むきに なおす
-SPILL_ALL = {"freed", "roomy", "jumbo", "shinkansen", "shinkansen_mid", "skybus"}  # 窓ごしに背景が写る絵は 全体のにじみを消す
+SPILL_ALL = {"freed", "roomy", "jumbo", "shinkansen", "shinkansen_mid", "skybus", "olympus"}  # 窓ごしに背景が写る絵は 全体のにじみを消す
 
 
 def process(name):

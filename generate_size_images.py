@@ -65,6 +65,7 @@ images = {
     "burj": "Burj Khalifa skyscraper in Dubai, very tall slender silver glass tower with stepped setbacks and a long spire, seen from the front, complete building from base to spire tip, very tall and thin.",
     "umeda": "The Umeda Sky Building in Osaka, two tall slender glass skyscraper towers standing side by side, connected at the very top by the Floating Garden Observatory with its big circular opening, seen from the front, complete building from base to top." + FLAT,
     "fuji": "Mount Fuji,the symmetrical volcano with a snow-capped peak and blue-purple slopes, complete mountain from the summit down to the very ends of its long gentle foothills, both left and right slopes curve smoothly all the way down to flat ground level and taper to nothing, nothing cut off at the sides, very wide shape with magenta space beyond both ends.",
+    "olympus": "Olympus Mons on Mars, the giant shield volcano, rusty reddish-orange dusty rock with ancient lava flow textures, an extremely wide and very low gently sloping dome shape like a flattened shield (about 5 times wider than it is tall in this picture), a broad flat summit with a shallow collapsed caldera crater, steep cliff escarpment at the outer left and right edges, no snow, no ice, no clouds, no plants, no smoke, no lava. Seen from the side at ground level, complete mountain from left edge to right edge, the bottom is one straight horizontal flat line, nothing cut off, magenta space beyond both ends.",
 }
 
 

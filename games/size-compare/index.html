@@ -314,13 +314,16 @@ const ITEMS = [
   { name:'梅田スカイビル 空中庭園', kname:'うめだスカイビルの くうちゅうていえん', en:'UMEDA SKY BUILDING', size:173, dim:'h', vb:[100,100], color:'#8fa6bd',
     memo:'大阪・梅田。2つのビルを てっぺんの「空中庭園展望台」がつなぐ。高さ173m。', kmemo:'おおさかに ある ビル。2つの ビルの うえが つながって いるよ。たかさ 173メートル。',
     shapes:[R(10,8,30,92), R(60,8,30,92), R(10,0,80,22)] },
+  { name:'オリンポス山（火星）', kname:'かせいの オリンポスさん', en:'OLYMPUS MONS, MARS', size:21900, dim:'h', vb:[476,100], color:'#b5623c',
+    memo:'火星にある、太陽系最大級の火山。高さ約21.9km、すそ野の幅は約600km（絵の幅は縮めています）。', kmemo:'かせいに ある とっても おおきな かざん。エベレストの やく 2.5ばいの たかさ。',
+    shapes:['M0 100L20 72Q120 30 200 4L215 0L225 5L250 5L260 0L276 4Q356 30 456 72L476 100Z'] },
 ];
 
 const USER = { name:'あなた', kname:'きみ', en:'YOU', dim:'h', vb:[40,100], color:'#ff8a3d', shapes:personShapes(), isUser:true };
 
 // 写真っぽい画像（images/*.webp）。読みこめたら形の絵のかわりに使う
 const IMG_KEYS = ['hamster','cat','rabbit','shiba','penguin','adult','vending','bear','elephant','freed','roomy','giraffe',
-  'trex','nara_daibutsu','torii','whale','shinkansen','himeji','toji','jumbo','ushiku','harukas','tokyotower','skytree','fuji','mirai','skybus','ferris','h3','pyramid','everest','burj','umeda'];
+  'trex','nara_daibutsu','torii','whale','shinkansen','himeji','toji','jumbo','ushiku','harukas','tokyotower','skytree','fuji','mirai','skybus','ferris','h3','pyramid','everest','burj','umeda','olympus'];
 ITEMS.forEach((it, i) => it.img = IMG_KEYS[i]);
 USER.img = 'kid';
 const kidLook = {};

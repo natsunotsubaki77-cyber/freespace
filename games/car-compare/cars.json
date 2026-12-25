@@ -199,7 +199,8 @@
   "WB": 3000,
   "turn": 5.9,
   "source": "https://toyota.jp/pages/contents/alphard/004_p_001/pdf/alphard_spec_202606.pdf",
-  "look": "large luxury box-shaped minivan with sliding doors, 4th generation (2023-), massive chrome mesh grille, thin headlights, chrome side character line, very tall"
+  "look": "large luxury box-shaped minivan with sliding doors, 4th generation (2023-), massive chrome mesh grille, thin headlights, chrome side character line, very tall",
+  "color": "bronze metallic (light brown gold)"
  },
  {
   "id": "toyota_vellfire",
@@ -236,7 +237,8 @@
   "WB": 2520,
   "turn": 4.5,
   "source": "https://www.honda.co.jp/Nbox/common/pdf/nbox_spec_list.pdf",
-  "look": "tall boxy kei car with rear sliding doors, 3rd generation (2023-), very upright square body, round-ish headlights, simple flat face"
+  "look": "tall boxy kei car with rear sliding doors, 3rd generation (2023-), very upright square body, round-ish headlights, simple flat face",
+  "color": "pearl white"
  },
  {
   "id": "honda_nwgn",

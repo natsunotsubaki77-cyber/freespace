@@ -125,7 +125,8 @@
   "WB": 2850,
   "turn": 5.5,
   "source": "https://toyota.jp/pages/contents/noah/004_p_001/pdf/noah_spec_202609.pdf",
-  "look": "tall box-shaped mid-size minivan with rear sliding doors, 4th generation (2022-), aero body kit, big horizontal chrome-bar grille, upright front"
+  "look": "tall box-shaped mid-size minivan with rear sliding doors, 4th generation (2022-), aero body kit, big horizontal chrome-bar grille, upright front",
+  "color": "pearl white"
  },
  {
   "id": "toyota_voxy",
@@ -421,7 +422,8 @@
   "WB": 2830,
   "turn": 5.7,
   "source": "https://www.honda.co.jp/ACCORD/common/pdf/accord_spec_list.pdf",
-  "look": "large sleek 4-door sedan with fastback-style roofline, 11th generation (2024-), long low body, slim headlights joined by a light bar"
+  "look": "large sleek 4-door sedan with fastback-style roofline, 11th generation (2024-), long low body, slim headlights joined by a light bar",
+  "color": "deep navy blue metallic"
  },
  {
   "id": "nissan_dayz",
